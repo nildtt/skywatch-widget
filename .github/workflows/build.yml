@@ -16,7 +16,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-            - name: Extract project zip if uploaded directly
+      - name: Extract project zip if uploaded directly
         run: |
           if [ -f "SkyWatchRadar.zip" ]; then
             ZIP_FILE="SkyWatchRadar.zip"
