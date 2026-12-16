@@ -43,28 +43,25 @@ jobs:
             echo "KEYSTORE_PATH=$GITHUB_WORKSPACE/release.jks" >> "$GITHUB_ENV"
           fi
 
-      - name: Build Standard & Widget-Only Release APKs
+      - name: Build Signed Release APK
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          gradle assembleStandardRelease assembleWidgetOnlyRelease --no-daemon
+          gradle assembleRelease --no-daemon
           mkdir -p dist
-          cp app/build/outputs/apk/standard/release/*.apk dist/SkyWatchRadar-Standard.apk
-          cp app/build/outputs/apk/widgetOnly/release/*.apk dist/SkyWatchRadar-WidgetOnly.apk
+          cp app/build/outputs/apk/release/*.apk dist/SkyWatchRadar.apk
 
-      - name: Upload APK Artifacts
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SkyWatchRadar-APKs
-          path: dist/*.apk
+          name: SkyWatchRadar-APK
+          path: dist/SkyWatchRadar.apk
 
       - name: Publish GitHub Release on Tag
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
-          files: |
-            dist/SkyWatchRadar-Standard.apk
-            dist/SkyWatchRadar-WidgetOnly.apk
+          files: dist/SkyWatchRadar.apk
